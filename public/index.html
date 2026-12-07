@@ -8,689 +8,192 @@
       name="description"
       content="FitFuel Nutrition delivers fresh, customized meal plans to your doorstep. Choose from High Protein, Healthy Diet and Weight Loss meal plans. Order via WhatsApp."
     />
-    <link
-      rel="preload"
-      href="/fonts/archivo-latin-var.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <meta name="theme-color" content="#fbf8f1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FitFuel Nutrition" />
+    <meta property="og:title" content="FitFuel Nutrition – Chef-prepared meals, built around your goals" />
+    <meta property="og:description" content="Macro-balanced meal plans cooked fresh every day and delivered to your door. Plans from ₹175 per meal per day." />
+    <meta property="og:image" content="/img/hero.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/img/hero.webp" as="image" type="image/webp" />
     <link rel="stylesheet" href="/css/nav.css" />
     <link rel="stylesheet" href="/css/main.css" />
     <style>
-      /* brand palette lives in /css/main.css (single source of truth) */
+      /* FitFuel landing. Flat colour, hairline rules, no gradients or glass.
+         Brand tokens (greens, ember orange, Archivo + Inter) come from /css/main.css. */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+      :root { --cream: #fbf8f1; --ink: #0d2f1a; --rule: rgba(13,47,26,0.16); }
+      body { font-family: var(--font); color: var(--gray-800); background: var(--cream); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+      .wrap { max-width: 1120px; margin: 0 auto; }
+      :focus-visible { outline: 3px solid var(--orange-500); outline-offset: 3px; }
+
+      .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+      .reveal.visible { opacity: 1; transform: none; }
+      .reveal-delay-1 { transition-delay: 0.06s; } .reveal-delay-2 { transition-delay: 0.12s; } .reveal-delay-3 { transition-delay: 0.18s; } .reveal-delay-4 { transition-delay: 0.24s; }
+
+      .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .dot--veg { background: var(--leaf); } .dot--nonveg { background: var(--orange-500); }
+
+      /* Buttons: flat, square-ish, with a hard offset shadow on hover */
+      .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--green-500); color: #fff; padding: 14px 26px; border-radius: 8px; font-size: 1rem; font-weight: 700; border: 2px solid var(--ink); box-shadow: none; cursor: pointer; transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background 0.2s; }
+      .btn-primary svg { transition: transform 0.2s var(--ease-out); }
+      .btn-primary:hover { background: var(--green-600); transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--ink); }
+      .btn-primary:hover svg { transform: translateX(3px); }
+      .btn-primary:active { transform: none; box-shadow: none; }
+      .btn-lg { padding: 16px 30px; font-size: 1.05rem; }
+      .btn-light:hover { background: #fff; }
+      .btn-light { background: var(--cream); color: var(--ink); border-color: var(--ink); }
+      .hero-textlink { font-weight: 600; color: var(--green-800); border-bottom: 2px solid var(--green-300); padding-bottom: 2px; transition: border-color 0.2s; }
+      .hero-textlink:hover { border-color: var(--orange-500); }
+
+      /* Hero */
+      .hero { padding: 72px 24px 88px; background: var(--cream); }
+      .hero-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: center; }
+      .hero-badge { display: inline-flex; align-items: center; gap: 9px; color: var(--green-700); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 22px; }
+      .pulse { width: 8px; height: 8px; background: var(--leaf); border-radius: 50%; animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse { 50% { opacity: 0.35; transform: scale(1.4); } }
+      .hero h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5.6vw, 4.4rem); font-weight: 800; font-stretch: 104%; color: var(--ink); line-height: 1.01; letter-spacing: -0.035em; margin-bottom: 24px; text-wrap: balance; }
+      .hl { position: relative; display: inline-block; color: var(--orange-600); white-space: nowrap; }
+      .hl-line { position: absolute; left: -2%; bottom: -12px; width: 104%; height: 14px; overflow: visible; }
+      .hl-line path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw 1s 0.8s var(--ease-out) forwards; }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      .hero-subtitle { font-size: clamp(1.02rem, 1.4vw, 1.15rem); color: var(--gray-600); max-width: 30em; margin-bottom: 32px; }
+      .hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-bottom: 44px; }
+      .hero-proof { list-style: none; display: flex; flex-wrap: wrap; border-top: 2px solid var(--ink); }
+      .hero-proof li { display: flex; flex-direction: column; padding: 16px 32px 0 0; margin-right: 32px; }
+      .hero-proof li + li { border-left: 1px solid var(--rule); padding-left: 32px; }
+      .hero-proof b { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1.1; }
+      .hero-proof li > span { font-size: 0.8rem; color: var(--gray-500); }
+      .hero-copy > * { animation: rise 0.7s var(--ease-out) both; }
+      .hero-copy > :nth-child(2) { animation-delay: 0.06s; } .hero-copy > :nth-child(3) { animation-delay: 0.12s; } .hero-copy > :nth-child(4) { animation-delay: 0.18s; } .hero-copy > :nth-child(5) { animation-delay: 0.24s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+      .hero-visual { position: relative; isolation: isolate; max-width: 440px; margin: 0 0 0 auto; width: 100%; animation: rise 0.9s 0.12s var(--ease-out) both; }
+      .photo-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; border: 2px solid var(--ink); background: var(--green-100); box-shadow: 16px 16px 0 var(--orange-500); }
+      .photo-frame::after { content: ""; position: absolute; inset: 0; border-radius: 4px; box-shadow: inset 0 0 0 6px var(--cream); pointer-events: none; }
+      .photo-frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); animation: settle 1.6s 0.2s var(--ease-out) forwards; }
+      @keyframes settle { to { transform: scale(1); } }
+      .sticker { position: absolute; left: -28px; bottom: 44px; background: var(--cream); border: 2px solid var(--ink); border-radius: 6px; padding: 10px 16px; font-family: var(--font-display); font-weight: 800; font-stretch: 102%; font-size: 1rem; line-height: 1.2; color: var(--ink); transform: rotate(-4deg); animation: tilt 1.2s 0.7s var(--ease-out) both; }
+      @keyframes tilt { from { opacity: 0; transform: rotate(-14deg) translateY(20px); } to { opacity: 1; transform: rotate(-4deg); } }
+      .hero-visual figcaption { margin-top: 30px; font-size: 0.78rem; color: var(--gray-500); }
+
+      /* Marquee */
+      .marquee { background: var(--ink); color: var(--cream); overflow: hidden; padding: 15px 0; }
+      .marquee-track { display: flex; width: max-content; align-items: center; gap: 30px; animation: marquee 40s linear infinite; font-family: var(--font-display); font-stretch: 104%; font-weight: 700; font-size: 1.05rem; white-space: nowrap; padding-right: 30px; }
+      .marquee-track i { width: 8px; height: 8px; background: var(--orange-500); display: block; transform: rotate(45deg); }
+      @keyframes marquee { to { transform: translateX(-25%); } }
+
+      /* Sections: left-aligned, editorial */
+      .section { padding: 104px 24px; }
+      .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 0.76rem; font-weight: 700; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--orange-700); margin-bottom: 16px; }
+      .eyebrow::before { content: ""; width: 36px; height: 2px; background: currentColor; }
+      .eyebrow--light { color: var(--orange-400); }
+      .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; font-stretch: 103%; color: var(--ink); letter-spacing: -0.03em; line-height: 1.06; max-width: 16em; margin-bottom: 16px; text-wrap: balance; }
+      .section-title--light { color: var(--cream); }
+      .section-sub { color: var(--gray-600); max-width: 38em; margin-bottom: 52px; }
+      .section-sub--light { color: #c9dccd; margin-bottom: 36px; }
+
+      /* Steps */
+      .steps-sec { background: #fff; border-top: 1px solid var(--rule); }
+      .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 48px; border-top: 2px solid var(--ink); }
+      .st { padding: 22px 28px 8px 0; margin-right: 28px; border-right: 1px solid var(--rule); transition: transform 0.3s var(--ease-out); }
+      .st:last-child { border-right: 0; margin-right: 0; }
+      .st-num { display: block; font-family: var(--font-display); font-weight: 800; font-stretch: 98%; font-size: 3.2rem; line-height: 1; letter-spacing: -0.04em; color: var(--orange-600); margin-bottom: 18px; transition: transform 0.35s var(--ease-out); }
+      .st:hover .st-num { transform: translateX(6px); }
+      .st h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; font-stretch: 102%; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 8px; }
+      .st p { font-size: 0.93rem; color: var(--gray-600); }
+
+      /* Plans */
+      .plans-sec { background: var(--cream); border-top: 1px solid var(--rule); }
+      .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
+      .pc { background: #fff; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out); }
+      .pc:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--orange-500); }
+      .pc-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 2px solid var(--ink); background: var(--green-100); }
+      .pc-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+      .pc:hover .pc-photo img { transform: scale(1.05); }
+      .pc-tag { position: absolute; top: 12px; left: 12px; background: var(--cream); border: 1.5px solid var(--ink); color: var(--ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 4px; }
+      .pc-from { position: absolute; bottom: 12px; right: 12px; background: var(--ink); color: var(--cream); font-size: 0.78rem; padding: 6px 12px; border-radius: 4px; }
+      .pc-from b { font-family: var(--font-display); font-size: 1.05rem; }
+      .pc-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+      .pc-body h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; font-stretch: 103%; color: var(--ink); letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 8px; }
+      .pc-body > p { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 18px; }
+      .pc-variant { padding: 12px 0 14px; border-top: 1px solid var(--rule); }
+      .pc-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 8px; }
+      .pc-variant ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
+      .pc-variant li { text-align: left; display: flex; flex-direction: column; line-height: 1.25; padding-left: 10px; border-left: 1px solid var(--rule); }
+      .pc-variant li:first-child { padding-left: 0; border-left: 0; }
+      .pc-variant li span { font-size: 0.68rem; color: var(--gray-500); font-weight: 600; }
+      .pc-variant li b { font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+      .pc-cta { margin-top: auto; padding-top: 14px; border-top: 2px solid var(--ink); display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: var(--ink); }
+      .pc-cta svg { transition: transform 0.2s var(--ease-out); }
+      .pc-cta:hover { color: var(--orange-600); } .pc-cta:hover svg { transform: translateX(5px); }
+      .plans-single { margin-top: 40px; color: var(--gray-600); }
+      .plans-single a { color: var(--green-600); font-weight: 700; border-bottom: 2px solid var(--green-300); }
+      .plans-single a:hover { border-color: var(--orange-500); }
+
+      /* Why */
+      .why-sec { background: var(--ink); color: var(--cream); }
+      .why-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: start; }
+      .why-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; border: 2px solid var(--cream); }
+      .feat-list { display: grid; border-top: 1px solid rgba(251,248,241,0.3); }
+      .feat { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 24px 0; border-bottom: 1px solid rgba(251,248,241,0.3); transition: padding-left 0.3s var(--ease-out); }
+      .feat:hover { padding-left: 10px; }
+      .feat-n { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--orange-400); letter-spacing: -0.02em; padding-top: 2px; }
+      .feat h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--cream); letter-spacing: -0.015em; margin-bottom: 4px; }
+      .feat p { font-size: 0.93rem; color: #c9dccd; }
+
+      /* CTA */
+      .cta-banner { padding: 96px 24px; background: var(--cream); }
+      .cta-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: stretch; background: var(--orange-500); border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; color: var(--ink); }
+      .cta-copy { padding: 56px 56px 56px 60px; align-self: center; }
+      .cta-banner h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 4.2vw, 3.2rem); font-weight: 800; font-stretch: 103%; letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 14px; }
+      .cta-sub { color: var(--ink); max-width: 27em; margin-bottom: 30px; font-weight: 500; }
+      .cta-img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; border-left: 2px solid var(--ink); }
+
+      .sticky-cta { display: none; }
+
+      @media (max-width: 960px) {
+        .hero-inner { grid-template-columns: 1fr; gap: 64px; }
+        .hero-visual { margin: 0 22px 0 0; max-width: 400px; }
+        .steps { grid-template-columns: repeat(2, 1fr); }
+        .st { border-right: 0; margin-right: 0; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+        .pc-grid { grid-template-columns: 1fr; max-width: 520px; }
+        .why-grid { grid-template-columns: 1fr; gap: 40px; }
+      }
+      @media (max-width: 768px) {
+        .hero { padding: 44px 20px 64px; }
+        .section { padding: 72px 20px; }
+        .cta-banner { padding: 56px 20px; }
+        .cta-inner { grid-template-columns: 1fr; }
+        .cta-copy { padding: 36px 26px 40px; }
+        .cta-img { order: -1; height: 220px; min-height: 0; border-left: 0; border-bottom: 2px solid var(--ink); }
+        .sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--cream); border-top: 2px solid var(--ink); transform: translateY(110%); transition: transform 0.3s var(--ease-out); }
+        .sticky-cta.show { transform: none; }
+        .sticky-cta .btn-primary { width: 100%; justify-content: center; }
+        body { padding-bottom: 72px; }
+      }
+      @media (max-width: 560px) {
+        .steps { grid-template-columns: 1fr; }
+        .hero-proof { flex-wrap: nowrap; } .hero-proof li { padding-right: 12px; margin-right: 12px; } .hero-proof li + li { padding-left: 12px; } .hero-proof b { font-size: 1.4rem; } .hero-proof li > span { font-size: 0.72rem; }
+        .sticker { left: -10px; }
+      }
       @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-        .reveal {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 72px;
-      }
-      body {
-        font-family: var(--font);
-        color: var(--gray-800);
-        background: #fff;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-      img {
-        max-width: 100%;
-        display: block;
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(32px);
-        transition:
-          opacity 0.8s var(--ease-out),
-          transform 0.8s var(--ease-out);
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .reveal-delay-1 {
-        transition-delay: 0.08s;
-      }
-      .reveal-delay-2 {
-        transition-delay: 0.16s;
-      }
-      .reveal-delay-3 {
-        transition-delay: 0.24s;
-      }
-      .reveal-delay-4 {
-        transition-delay: 0.32s;
-      }
-      .reveal-delay-5 {
-        transition-delay: 0.4s;
-      }
-      .reveal-delay-6 {
-        transition-delay: 0.48s;
-      }
-
-      /* Hero — the poster, rebuilt for a screen. The brand board is a
-         flat white sheet with a huge two-tone mark and a letterspaced
-         tagline, so: paper ground, no gradient, no floating orbs, and
-         the menu itself (the thing a food brand actually sells) set as
-         real type instead of a stat row. */
-      .hero {
-        position: relative;
-        padding: 84px 24px 64px;
-        overflow: hidden;
-        background: #fff;
-        /* The board's own watermark motif — the same leaf, barely
-           there. At full strength it read as wallpaper and fought the
-           headline, so the stroke carries its own low opacity. */
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 18c0 0-26 22-26 44a26 26 0 0 0 52 0c0-22-26-44-26-44Z' fill='none' stroke='%232f9e44' stroke-opacity='0.09' stroke-width='2'/%3E%3C/svg%3E");
-        background-repeat: repeat;
-        background-size: 96px 96px;
-        background-position: center top;
-      }
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.55) 0%,
-          rgba(255, 255, 255, 0.88) 38%,
-          #fff 66%
-        );
-        pointer-events: none;
-      }
-      .hero-inner {
-        position: relative;
-        z-index: 1;
-        max-width: 1120px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-        gap: 72px;
-        align-items: center;
-      }
-      .hero-copy {
-        max-width: 620px;
-      }
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--green-700);
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        margin-bottom: 22px;
-      }
-      .hero-badge .pulse {
-        width: 7px;
-        height: 7px;
-        background: var(--leaf);
-        border-radius: 50%;
-        flex-shrink: 0;
-      }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.45;
-          transform: scale(1.35);
-        }
-      }
-      /* The poster's tagline, used as the kicker. */
-      .hero-kicker {
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: var(--tracking-wide);
-        text-transform: uppercase;
-        /* orange-700, not orange-500: at 0.78rem this needs 4.5:1 and
-           orange-500 only manages 3.0:1 on white. */
-        color: var(--orange-700, #b84e0f);
-        margin-bottom: 18px;
-      }
-      .hero h1 {
-        font-family: var(--font-display);
-        font-size: clamp(2.4rem, 4.6vw, 3.5rem);
-        font-weight: 800;
-        font-stretch: 104%;
-        color: var(--green-900);
-        line-height: 1.06;
-        letter-spacing: -0.03em;
-        margin-bottom: 20px;
-        max-width: 15em;
-      }
-      .hero-subtitle {
-        font-size: clamp(1rem, 1.4vw, 1.1rem);
-        color: var(--gray-600);
-        margin-bottom: 30px;
-        max-width: 34em;
-      }
-      .hero-buttons {
-        display: flex;
-        gap: 22px;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-      /* One primary colour across the site: green carries the action,
-         orange stays the accent (wordmark, prices, the auth control). */
-      .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--green-500);
-        color: #fff;
-        padding: 15px 30px;
-        border-radius: var(--radius-full);
-        font-size: 1.05rem;
-        font-weight: 700;
-        transition:
-          background 0.2s var(--ease-base),
-          transform 0.2s var(--ease-base);
-        cursor: pointer;
-        border: none;
-      }
-      .btn-primary:hover {
-        background: var(--green-600);
-        transform: translateY(-2px);
-      }
-      .btn-primary:active {
-        transform: translateY(0);
-      }
-      /* The secondary action is a quiet text link, not a second pill —
-         one filled control per screen. */
-      .hero-textlink {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--green-800);
-        border-bottom: 2px solid var(--green-200);
-        padding-bottom: 3px;
-        transition: border-color 0.2s var(--ease-base);
-      }
-      .hero-textlink:hover {
-        border-color: var(--green-600);
-      }
-      .btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: #fff;
-        backdrop-filter: blur(8px);
-        color: var(--green-700);
-        padding: 15px 34px;
-        border-radius: var(--radius-full);
-        font-size: 1.05rem;
-        font-weight: 600;
-        border: 1px solid var(--green-200);
-        transition:
-          border-color 0.2s var(--ease-base),
-          background 0.2s var(--ease-base);
-        cursor: pointer;
-      }
-      .btn-secondary:hover {
-        border-color: var(--green-400);
-        background: var(--green-50);
-      }
-
-      /* The menu, set as a menu: no card chrome, just the poster's
-         hairline rules and an ember head rule. A bordered box here
-         would be the generic card the brand should not be wearing. */
-      .hero-menu {
-        border-top: 2px solid var(--orange-500);
-        padding-top: 20px;
-      }
-      .hero-menu-title {
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: var(--tracking-wide);
-        text-transform: uppercase;
-        color: var(--gray-500);
-        margin-bottom: 12px;
-      }
-      .hero-menu-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-      }
-      .hero-menu-list li {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 12px 0;
-        border-top: 1px solid var(--green-100);
-      }
-      .hero-menu-list li:first-child {
-        border-top: 0;
-        padding-top: 0;
-      }
-      .hero-menu-name {
-        font-family: var(--font-display);
-        font-size: 1.08rem;
-        font-weight: 700;
-        font-stretch: 102%;
-        color: var(--green-900);
-        letter-spacing: -0.015em;
-      }
-      .hero-menu-price {
-        font-family: var(--font-display);
-        font-size: 1.08rem;
-        font-weight: 700;
-        color: var(--orange-600);
-        white-space: nowrap;
-      }
-      .hero-menu-price small {
-        font-family: var(--font);
-        font-size: 0.75rem;
-        font-weight: 500;
-        color: var(--gray-500);
-        margin-left: 2px;
-      }
-      .hero-menu-note {
-        margin-top: 14px;
-        padding-top: 12px;
-        border-top: 1px solid var(--green-100);
-        font-size: 0.78rem;
-        color: var(--gray-500);
-      }
-
-      .section {
-        padding: 80px 24px;
-      }
-      .section-alt {
-        background: var(--gray-50);
-      }
-      .section-green {
-        background: linear-gradient(180deg, var(--green-50), #fff);
-      }
-      .section-title {
-        text-align: center;
-        font-family: var(--font-display);
-        font-size: clamp(1.7rem, 3.4vw, 2.3rem);
-        font-weight: 800;
-        font-stretch: 103%;
-        color: var(--green-900);
-        margin-bottom: 10px;
-        letter-spacing: -0.025em;
-        line-height: 1.15;
-      }
-      .section-subtitle {
-        text-align: center;
-        color: var(--gray-500);
-        font-size: 1rem;
-        margin-bottom: 52px;
-        max-width: 520px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 24px;
-        max-width: 960px;
-        margin: 0 auto;
-      }
-      /* The steps are a real sequence, so a numeral is the honest
-         marker — it replaced an emoji in a rounded gradient tile. */
-      .step {
-        text-align: left;
-        border-top: 2px solid var(--green-200);
-        padding: 18px 0 0;
-      }
-      .step-num {
-        font-family: var(--font-display);
-        font-size: 2rem;
-        font-weight: 800;
-        font-stretch: 96%;
-        /* orange-600 clears the 3:1 bar for large text (3.7:1) */
-        color: var(--orange-600, #d96217);
-        letter-spacing: -0.02em;
-        line-height: 1;
-        margin-bottom: 12px;
-      }
-      .step h3 {
-        font-family: var(--font-display);
-        font-size: 1.12rem;
-        font-weight: 700;
-        font-stretch: 102%;
-        color: var(--green-900);
-        letter-spacing: -0.015em;
-        margin-bottom: 6px;
-      }
-      .step p {
-        font-size: 0.88rem;
-        color: var(--gray-600);
-        line-height: 1.55;
-      }
-
-      /* Pricing — a menu, not six cards. Each plan is listed once with
-         its veg / non-veg variants side by side, because two cards
-         sharing one name and differing only by a small pill made the
-         price difference look arbitrary. Order is a quiet text link so
-         the hero keeps the page's only filled button. */
-      .plans {
-        max-width: 880px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-      }
-      .plan {
-        border-top: 1px solid var(--green-200);
-        padding: 30px 0 26px;
-      }
-      .plan:last-child {
-        border-bottom: 1px solid var(--green-200);
-      }
-      .plan-top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 24px;
-      }
-      .plan-title {
-        font-family: var(--font-display);
-        font-size: 1.55rem;
-        font-weight: 800;
-        font-stretch: 104%;
-        color: var(--green-900);
-        letter-spacing: -0.02em;
-        line-height: 1.15;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .plan-flag {
-        font-family: var(--font);
-        font-size: 0.66rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--orange-700);
-        border: 1px solid var(--orange-100);
-        background: var(--orange-50);
-        padding: 3px 9px;
-        border-radius: var(--radius-full);
-      }
-      .plan-desc {
-        color: var(--gray-600);
-        font-size: 0.95rem;
-        margin-top: 6px;
-        max-width: 46em;
-      }
-      .plan-order {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        flex-shrink: 0;
-        font-size: 0.92rem;
-        font-weight: 600;
-        color: var(--green-800);
-        border-bottom: 2px solid var(--green-200);
-        padding-bottom: 2px;
-        white-space: nowrap;
-        transition: border-color 0.2s var(--ease-base);
-      }
-      .plan-order:hover {
-        border-color: var(--green-600);
-      }
-      .plan-variants {
-        margin-top: 20px;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px 32px;
-      }
-      .plan-variant {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 9px 0;
-        border-top: 1px solid var(--green-100);
-      }
-      .variant-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        font-size: 0.74rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--gray-600);
-        white-space: nowrap;
-      }
-      .variant-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        flex-shrink: 0;
-      }
-      .variant-dot--veg {
-        background: var(--leaf);
-      }
-      .variant-dot--nonveg {
-        background: var(--amber-500);
-      }
-      .variant-prices {
-        display: flex;
-        gap: 18px;
-        font-family: var(--font-display);
-        font-size: 0.98rem;
-        font-weight: 700;
-        font-stretch: 102%;
-        color: var(--green-900);
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-      }
-      .variant-prices span {
-        display: inline-flex;
-        align-items: baseline;
-        gap: 5px;
-      }
-      .variant-prices b {
-        font-family: var(--font);
-        font-size: 0.7rem;
-        font-weight: 600;
-        color: var(--gray-500);
-        letter-spacing: 0.04em;
-      }
-      .plans-note {
-        text-align: center;
-        font-size: 0.8rem;
-        color: var(--gray-500);
-        margin: -36px auto 34px;
-        max-width: 46em;
-      }
-      .plans-single {
-        text-align: center;
-        font-size: 0.95rem;
-        color: var(--gray-600);
-        margin: 36px auto 0;
-      }
-      .plans-single a {
-        font-weight: 600;
-        color: var(--green-700);
-        border-bottom: 2px solid var(--green-200);
-        padding-bottom: 2px;
-        transition: border-color 0.2s var(--ease-base);
-      }
-      .plans-single a:hover {
-        border-color: var(--green-600);
-      }
-
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-        max-width: 960px;
-        margin: 0 auto;
-      }
-      /* Six reasons, set as an editorial list with a rule between
-         items — not six identical cards, and no decorative emoji. */
-      .feature {
-        border-top: 1px solid var(--green-200);
-        padding: 20px 0 18px;
-      }
-      .feature h3 {
-        font-family: var(--font-display);
-        font-size: 1.1rem;
-        font-weight: 700;
-        font-stretch: 102%;
-        color: var(--green-900);
-        letter-spacing: -0.015em;
-        margin-bottom: 6px;
-      }
-      .feature p {
-        font-size: 0.88rem;
-        color: var(--gray-600);
-        line-height: 1.55;
-        max-width: 34em;
-      }
-
-
-      .cta-banner {
-        position: relative;
-        overflow: hidden;
-        background: linear-gradient(
-          135deg,
-          var(--green-800) 0%,
-          var(--green-700) 50%,
-          var(--green-600) 100%
-        );
-        padding: 80px 24px;
-        text-align: center;
-      }
-      .cta-banner::before {
-        content: "";
-        position: absolute;
-        top: -100px;
-        right: -100px;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(
-          circle,
-          rgba(255, 255, 255, 0.08) 0%,
-          transparent 70%
-        );
-        border-radius: 50%;
-        animation: float-orb 15s ease-in-out infinite;
-      }
-      .cta-banner::after {
-        content: "";
-        position: absolute;
-        bottom: -80px;
-        left: -80px;
-        width: 300px;
-        height: 300px;
-        background: radial-gradient(
-          circle,
-          rgba(255, 255, 255, 0.06) 0%,
-          transparent 70%
-        );
-        border-radius: 50%;
-        animation: float-orb 18s ease-in-out infinite reverse;
-      }
-      .cta-banner h2 {
-        font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-        font-weight: 800;
-        color: #fff;
-        margin-bottom: 12px;
-        letter-spacing: -0.02em;
-        position: relative;
-        z-index: 1;
-      }
-      .cta-banner .cta-sub {
-        color: rgba(187, 247, 208, 0.9);
-        font-size: 1.05rem;
-        margin-bottom: 36px;
-        max-width: 480px;
-        margin-left: auto;
-        margin-right: auto;
-        position: relative;
-        z-index: 1;
-      }
-      .cta-banner .btn-primary {
-        background: #fff;
-        color: var(--green-800);
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
-        position: relative;
-        z-index: 1;
-      }
-      .cta-banner .btn-primary:hover {
-        background: var(--green-50);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-      }
-      .cta-banner .btn-primary svg {
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+        *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+        .reveal { opacity: 1; transform: none; }
+        .hl-line path { stroke-dashoffset: 0; }
+        .photo-frame img { transform: none; }
       }
 
       .footer {
-        background: linear-gradient(
-          165deg,
-          var(--green-800) 0%,
-          var(--green-900) 55%,
-          #003a1e 100%
-        );
+        background: var(--ink);
         color: var(--green-100);
         padding: 64px 24px 36px;
         position: relative;
         overflow: hidden;
-      }
-      .footer::before {
-        content: "";
-        position: absolute;
-        top: -120px;
-        right: -100px;
-        width: 420px;
-        height: 420px;
-        background: radial-gradient(
-          circle,
-          rgba(238, 112, 28, 0.14) 0%,
-          transparent 70%
-        );
-        border-radius: 50%;
-        pointer-events: none;
-      }
-      .footer::after {
-        content: "";
-        position: absolute;
-        bottom: -140px;
-        left: -80px;
-        width: 380px;
-        height: 380px;
-        background: radial-gradient(
-          circle,
-          rgba(255, 255, 255, 0.05) 0%,
-          transparent 70%
-        );
-        border-radius: 50%;
-        pointer-events: none;
       }
       .footer-inner {
         max-width: 1040px;
@@ -787,47 +290,10 @@
         font-weight: 700;
       }
 
-      @media (max-width: 900px) {
-        .features-grid,
-      }
+
       @media (max-width: 768px) {
-        .steps {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .features-grid,
-        .footer-inner {
-          grid-template-columns: 1fr;
-          gap: 28px;
-        }
-        .hero {
-          padding: 64px 20px 56px;
-        }
-        .hero-inner {
-          grid-template-columns: 1fr;
-          gap: 40px;
-        }
-        .plan-top {
-          flex-direction: column;
-          gap: 14px;
-        }
-        .section {
-          padding: 56px 20px;
-        }
-        .cta-banner {
-          padding: 56px 20px;
-        }
-        .footer-bottom {
-          flex-direction: column;
-          text-align: center;
-        }
-      }
-      @media (max-width: 480px) {
-        .steps {
-          grid-template-columns: 1fr;
-        }
-        .plan-variants {
-          grid-template-columns: 1fr;
-        }
+        .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+        .footer-bottom { flex-direction: column; text-align: center; }
       }
     </style>
     <!-- Start the auth check as early as possible. nav.js is deferred, so a
@@ -847,307 +313,168 @@
   <body>
     <div id="nav-placeholder"></div>
 
-    <section class="hero">
+    <header class="hero">
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="hero-badge">
-            <span class="pulse" aria-hidden="true"></span> Now delivering in
-            your city
-          </p>
-          <p class="hero-kicker">Nutrition made delicious</p>
-          <h1>Chef-prepared meals, built around your goals</h1>
-          <p class="hero-subtitle">
-            Macro-balanced plans, tailored to you and cooked fresh every day.
-            Choose a plan, set your meals, leave the rest to us.
-          </p>
+          <p class="hero-badge"><span class="pulse" aria-hidden="true"></span> Now delivering in your city</p>
+          <h1>Chef-prepared meals, built around <span class="hl">your goals<svg class="hl-line" viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 3, 120 3, 170 9 S 270 17, 317 5" /></svg></span></h1>
+          <p class="hero-subtitle">Macro-balanced plans, tailored to you and cooked fresh every day. Choose a plan, set your meals, leave the rest to us.</p>
           <div class="hero-buttons">
-            <a href="/order" class="btn-primary">
-              Start my plan
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"
-                />
-              </svg>
-            </a>
+            <a href="/order" class="btn-primary btn-lg">Start my plan <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
             <a href="#plans" class="hero-textlink">See plans &amp; prices</a>
-            <a
-              href="https://order.fitfuelnutrition.in"
-              class="hero-textlink"
-              target="_blank"
-              rel="noopener"
-              >Single meals</a
-            >
+            <a href="https://order.fitfuelnutrition.in" class="hero-textlink" target="_blank" rel="noopener">Single meals</a>
           </div>
-        </div>
-        <aside class="hero-menu" aria-label="Plans and prices per day">
-          <p class="hero-menu-title">On the menu</p>
-          <ul class="hero-menu-list">
-            <li>
-              <span class="hero-menu-name">High Protein Meal Plan</span>
-              <span class="hero-menu-price">₹290<small>/day</small></span>
-            </li>
-            <li>
-              <span class="hero-menu-name">Healthy Diet Meal Plan</span>
-              <span class="hero-menu-price">₹250<small>/day</small></span>
-            </li>
-            <li>
-              <span class="hero-menu-name">Weight Loss Meal Plan</span>
-              <span class="hero-menu-price">₹240<small>/day</small></span>
-            </li>
+          <ul class="hero-proof" aria-label="Plan highlights">
+            <li><b class="counter" data-target="3">3</b><span>meal plans</span></li>
+            <li><b><span class="counter" data-target="3">3</span>-<span class="counter" data-target="28">28</span></b><span>day subscriptions</span></li>
+            <li><b>₹175</b><span>lowest per meal</span></li>
           </ul>
-          <p class="hero-menu-note">
-            Per meal, per day. Cooked fresh daily, delivered to your door.
-          </p>
-        </aside>
+        </div>
+        <figure class="hero-visual">
+          <div class="photo-frame"><img src="/img/hero.webp" alt="A FitFuel high-protein bowl with grilled chicken, brown rice and charred broccoli" width="960" height="1200" fetchpriority="high" /></div>
+          <span class="sticker">Cooked fresh,<br />every single day</span>
+          <figcaption>Grilled chicken bowl with brown rice and charred broccoli</figcaption>
+        </figure>
       </div>
-    </section>
+    </header>
 
-    <section class="section section-alt" id="how-it-works">
-      <h2 class="section-title reveal">How FitFuel Works</h2>
-      <p class="section-subtitle reveal">
-        From first message to first bite, here's what to expect.
-      </p>
-      <div class="steps">
-        <div class="step reveal reveal-delay-1">
-          <div class="step-num">01</div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Cooked fresh daily</span><i aria-hidden="true"></i><span>Macro-balanced</span><i aria-hidden="true"></i><span>Order on WhatsApp</span><i aria-hidden="true"></i><span>Skip or swap any meal</span><i aria-hidden="true"></i><span>Veg &amp; non-veg</span><i aria-hidden="true"></i><span>Secure Razorpay checkout</span><i aria-hidden="true"></i><span>Cooked fresh daily</span><i aria-hidden="true"></i><span>Macro-balanced</span><i aria-hidden="true"></i><span>Order on WhatsApp</span><i aria-hidden="true"></i><span>Skip or swap any meal</span><i aria-hidden="true"></i><span>Veg &amp; non-veg</span><i aria-hidden="true"></i><span>Secure Razorpay checkout</span><i aria-hidden="true"></i><span>Cooked fresh daily</span><i aria-hidden="true"></i><span>Macro-balanced</span><i aria-hidden="true"></i><span>Order on WhatsApp</span><i aria-hidden="true"></i><span>Skip or swap any meal</span><i aria-hidden="true"></i><span>Veg &amp; non-veg</span><i aria-hidden="true"></i><span>Secure Razorpay checkout</span><i aria-hidden="true"></i><span>Cooked fresh daily</span><i aria-hidden="true"></i><span>Macro-balanced</span><i aria-hidden="true"></i><span>Order on WhatsApp</span><i aria-hidden="true"></i><span>Skip or swap any meal</span><i aria-hidden="true"></i><span>Veg &amp; non-veg</span><i aria-hidden="true"></i><span>Secure Razorpay checkout</span><i aria-hidden="true"></i></div></div>
+
+    <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+      <a href="/order" class="btn-primary" tabindex="-1">Start my plan</a>
+    </div>
+
+    <section class="section steps-sec" id="how-it-works">
+      <div class="wrap">
+        <p class="eyebrow reveal">How it works</p>
+        <h2 class="section-title reveal">From first message to first bite</h2>
+        <ol class="steps">
+        <li class="st reveal reveal-delay-1">
+          <span class="st-num">01</span>
           <h3>Say Hello</h3>
-          <p>
-            Message us on WhatsApp and our guided assistant sets up your account
-            in minutes.
-          </p>
-        </div>
-        <div class="step reveal reveal-delay-2">
-          <div class="step-num">02</div>
+          <p>Message us on WhatsApp and our guided assistant sets up your account in minutes.</p>
+        </li>
+        <li class="st reveal reveal-delay-2">
+          <span class="st-num">02</span>
           <h3>Build Your Plan</h3>
-          <p>
-            Choose from our macro-balanced meal plans, pick your subscription
-            length (3 to 28 days), and set your meals per day.
-          </p>
-        </div>
-        <div class="step reveal reveal-delay-3">
-          <div class="step-num">03</div>
+          <p>Choose from our macro-balanced meal plans, pick your subscription length (3 to 28 days), and set your meals per day.</p>
+        </li>
+        <li class="st reveal reveal-delay-3">
+          <span class="st-num">03</span>
           <h3>Check Out Securely</h3>
-          <p>
-            Pay through Razorpay with UPI, cards, or net banking. Fully
-            encrypted, fully supported.
-          </p>
-        </div>
-        <div class="step reveal reveal-delay-4">
-          <div class="step-num">04</div>
+          <p>Pay through Razorpay with UPI, cards, or net banking. Fully encrypted, fully supported.</p>
+        </li>
+        <li class="st reveal reveal-delay-4">
+          <span class="st-num">04</span>
           <h3>Eat Fresh, Daily</h3>
-          <p>
-            Confirm or skip each meal from a WhatsApp reminder. We cook and
-            deliver, every day, on time.
-          </p>
-        </div>
+          <p>Confirm or skip each meal from a WhatsApp reminder. We cook and deliver, every day, on time.</p>
+        </li>
+        </ol>
       </div>
     </section>
 
-    <section class="section" id="plans">
-      <h2 class="section-title reveal">Meal Plans & Pricing</h2>
-      <p class="section-subtitle reveal">
-        Every plan is macro-balanced and chef-designed, with a veg and a non-veg
-        option. The longer you subscribe, the more you save per meal.
-      </p>
-      <p class="plans-note reveal">
-        Price per meal, per day. Each day you can take breakfast (1), lunch and
-        dinner (2), or all three (3).
-      </p>
-      <div class="plans">
-        <article class="plan reveal">
-          <div class="plan-top">
-            <div>
-              <h3 class="plan-title">Healthy Diet Meal Plan</h3>
-              <p class="plan-desc">
-                Everyday nutrition, balanced across vegetarian and
-                non-vegetarian dishes to keep your energy steady.
-              </p>
-            </div>
-            <a href="/order?plan=healthy-nonveg" class="plan-order"
-              >Start this plan</a
-            >
+    <section class="section plans-sec" id="plans">
+      <div class="wrap">
+        <p class="eyebrow reveal">Meal plans &amp; pricing</p>
+        <h2 class="section-title reveal">Pick the plan that fits your goal</h2>
+        <p class="section-sub reveal">Every plan is macro-balanced and chef-designed, with a veg and a non-veg option. The longer you subscribe, the more you save per meal. Prices are per meal, per day: breakfast (1), lunch and dinner (2), or all three (3).</p>
+        <div class="pc-grid">
+        <article class="pc reveal reveal-delay-1">
+          <div class="pc-photo">
+            <img src="/img/plan-high-protein.webp" alt="High Protein Meal Plan meal" width="720" height="720" loading="lazy" decoding="async" />
+            <span class="pc-tag">Build &amp; recover</span>
+            <span class="pc-from">from <b>₹210</b>/meal</span>
           </div>
-          <div class="plan-variants">
-            <div class="plan-variant">
-              <span class="variant-label"
-                ><span class="variant-dot variant-dot--nonveg"></span
-                >Non-veg</span
-              >
-              <span class="variant-prices"
-                ><span><b>3d</b> ₹250</span><span><b>7d</b> ₹220</span
-                ><span><b>14d</b> ₹207</span><span><b>28d</b> ₹190</span></span
-              >
-            </div>
-            <div class="plan-variant">
-              <span class="variant-label"
-                ><span class="variant-dot variant-dot--veg"></span>Veg</span
-              >
-              <span class="variant-prices"
-                ><span><b>3d</b> ₹240</span><span><b>7d</b> ₹210</span
-                ><span><b>14d</b> ₹193</span><span><b>28d</b> ₹175</span></span
-              >
-            </div>
+          <div class="pc-body">
+            <h3>High Protein Meal Plan</h3>
+            <p>Protein-forward meals engineered for recovery and strength, built for lean muscle and satiety.</p>
+            <div class="pc-variant"><span class="pc-label"><i class="dot dot--nonveg"></i>Non-veg</span><ul><li><span>3d</span><b>₹290</b></li><li><span>7d</span><b>₹260</b></li><li><span>14d</span><b>₹242</b></li><li><span>28d</span><b>₹220</b></li></ul></div><div class="pc-variant"><span class="pc-label"><i class="dot dot--veg"></i>Veg</span><ul><li><span>3d</span><b>₹280</b></li><li><span>7d</span><b>₹245</b></li><li><span>14d</span><b>₹230</b></li><li><span>28d</span><b>₹210</b></li></ul></div>
+            <a href="/order?plan=high-protein-nonveg" class="pc-cta">Start this plan <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
           </div>
         </article>
-        <article class="plan reveal">
-          <div class="plan-top">
-            <div>
-              <h3 class="plan-title">High Protein Meal Plan</h3>
-              <span class="plan-flag">Most popular</span>
-              <p class="plan-desc">
-                Protein-forward meals engineered for recovery and strength,
-                built for lean muscle and satiety.
-              </p>
-            </div>
-            <a href="/order?plan=high-protein-nonveg" class="plan-order"
-              >Start this plan</a
-            >
+        <article class="pc reveal reveal-delay-2">
+          <div class="pc-photo">
+            <img src="/img/plan-healthy.webp" alt="Healthy Diet Meal Plan meal" width="720" height="720" loading="lazy" decoding="async" />
+            <span class="pc-tag">Everyday balance</span>
+            <span class="pc-from">from <b>₹175</b>/meal</span>
           </div>
-          <div class="plan-variants">
-            <div class="plan-variant">
-              <span class="variant-label"
-                ><span class="variant-dot variant-dot--nonveg"></span
-                >Non-veg</span
-              >
-              <span class="variant-prices"
-                ><span><b>3d</b> ₹290</span><span><b>7d</b> ₹260</span
-                ><span><b>14d</b> ₹242</span><span><b>28d</b> ₹220</span></span
-              >
-            </div>
-            <div class="plan-variant">
-              <span class="variant-label"
-                ><span class="variant-dot variant-dot--veg"></span>Veg</span
-              >
-              <span class="variant-prices"
-                ><span><b>3d</b> ₹280</span><span><b>7d</b> ₹245</span
-                ><span><b>14d</b> ₹230</span><span><b>28d</b> ₹210</span></span
-              >
-            </div>
+          <div class="pc-body">
+            <h3>Healthy Diet Meal Plan</h3>
+            <p>Everyday nutrition, balanced across vegetarian and non-vegetarian dishes to keep your energy steady.</p>
+            <div class="pc-variant"><span class="pc-label"><i class="dot dot--nonveg"></i>Non-veg</span><ul><li><span>3d</span><b>₹250</b></li><li><span>7d</span><b>₹220</b></li><li><span>14d</span><b>₹207</b></li><li><span>28d</span><b>₹190</b></li></ul></div><div class="pc-variant"><span class="pc-label"><i class="dot dot--veg"></i>Veg</span><ul><li><span>3d</span><b>₹240</b></li><li><span>7d</span><b>₹210</b></li><li><span>14d</span><b>₹193</b></li><li><span>28d</span><b>₹175</b></li></ul></div>
+            <a href="/order?plan=healthy-nonveg" class="pc-cta">Start this plan <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
           </div>
         </article>
-        <article class="plan reveal">
-          <div class="plan-top">
-            <div>
-              <h3 class="plan-title">Weight Loss Meal Plan</h3>
-              <p class="plan-desc">
-                Calorie-controlled meals with lean protein, low-oil cooking and
-                portioned staples for steady fat loss.
-              </p>
-            </div>
-            <a href="/order?plan=weight-loss-nonveg" class="plan-order"
-              >Start this plan</a
-            >
+        <article class="pc reveal reveal-delay-3">
+          <div class="pc-photo">
+            <img src="/img/plan-weight-loss.webp" alt="Weight Loss Meal Plan meal" width="720" height="720" loading="lazy" decoding="async" />
+            <span class="pc-tag">Lean &amp; light</span>
+            <span class="pc-from">from <b>₹175</b>/meal</span>
           </div>
-          <div class="plan-variants">
-            <div class="plan-variant">
-              <span class="variant-label"
-                ><span class="variant-dot variant-dot--nonveg"></span
-                >Non-veg</span
-              >
-              <span class="variant-prices"
-                ><span><b>3d</b> ₹240</span><span><b>7d</b> ₹210</span
-                ><span><b>14d</b> ₹194</span><span><b>28d</b> ₹175</span></span
-              >
-            </div>
-            <div class="plan-variant">
-              <span class="variant-label"
-                ><span class="variant-dot variant-dot--veg"></span>Veg</span
-              >
-              <span class="variant-prices"
-                ><span><b>3d</b> ₹240</span><span><b>7d</b> ₹210</span
-                ><span><b>14d</b> ₹197</span><span><b>28d</b> ₹178</span></span
-              >
-            </div>
+          <div class="pc-body">
+            <h3>Weight Loss Meal Plan</h3>
+            <p>Calorie-controlled meals with lean protein, low-oil cooking and portioned staples for steady fat loss.</p>
+            <div class="pc-variant"><span class="pc-label"><i class="dot dot--nonveg"></i>Non-veg</span><ul><li><span>3d</span><b>₹240</b></li><li><span>7d</span><b>₹210</b></li><li><span>14d</span><b>₹194</b></li><li><span>28d</span><b>₹175</b></li></ul></div><div class="pc-variant"><span class="pc-label"><i class="dot dot--veg"></i>Veg</span><ul><li><span>3d</span><b>₹240</b></li><li><span>7d</span><b>₹210</b></li><li><span>14d</span><b>₹197</b></li><li><span>28d</span><b>₹178</b></li></ul></div>
+            <a href="/order?plan=weight-loss-nonveg" class="pc-cta">Start this plan <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
           </div>
         </article>
+        </div>
+        <p class="plans-single reveal">Just want one meal? <a href="https://order.fitfuelnutrition.in" target="_blank" rel="noopener">Order single meals</a></p>
       </div>
-      <p class="plans-single reveal">
-        Just want one meal?
-        <a
-          href="https://order.fitfuelnutrition.in"
-          target="_blank"
-          rel="noopener"
-          >Order single meals</a
-        >
-      </p>
     </section>
 
-    <section class="section section-green" id="why">
-      <h2 class="section-title reveal">Why FitFuel?</h2>
-      <p class="section-subtitle reveal">
-        More than a meal delivery service. A dedicated partner in your
-        nutrition.
-      </p>
-      <div class="features-grid">
-        <div class="feature reveal reveal-delay-1">
-          <h3>Cooked Fresh, Every Day</h3>
-          <p>
-            Every meal is prepared the day it ships. Nothing frozen, nothing
-            reheated.
-          </p>
+    <section class="section why-sec" id="why">
+      <div class="wrap why-grid">
+        <div class="why-side">
+          <p class="eyebrow eyebrow--light reveal">Why FitFuel</p>
+          <h2 class="section-title section-title--light reveal">More than a meal delivery service</h2>
+          <p class="section-sub section-sub--light reveal">A dedicated partner in your nutrition.</p>
+          <img class="why-img reveal" src="/img/spread.webp" alt="Fresh vegetables, chicken, eggs and spices laid out on a counter" width="1600" height="941" loading="lazy" decoding="async" />
         </div>
-        <div class="feature reveal reveal-delay-2">
-          <h3>WhatsApp-First Experience</h3>
-          <p>
-            No app to download. Message us on WhatsApp and our assistant handles
-            the rest.
-          </p>
+        <div class="feat-list">
+        <div class="feat reveal reveal-delay-1">
+          <span class="feat-n">01</span>
+          <div><h3>Cooked Fresh, Every Day</h3>
+          <p>Every meal is prepared the day it ships. Nothing frozen, nothing reheated.</p></div>
         </div>
-        <div class="feature reveal reveal-delay-3">
-          <h3>Skip or Swap Anytime</h3>
-          <p>
-            Plans change. Skip or swap any meal directly from your WhatsApp
-            reminder, no penalties.
-          </p>
+        <div class="feat reveal reveal-delay-2">
+          <span class="feat-n">02</span>
+          <div><h3>WhatsApp-First Experience</h3>
+          <p>No app to download. Message us on WhatsApp and our assistant handles the rest.</p></div>
         </div>
-        <div class="feature reveal reveal-delay-4">
-          <h3>Plans Built Around Goals</h3>
-          <p>
-            Lose weight, build muscle, or simply eat better. Each plan is
-            designed around a clear outcome.
-          </p>
+        <div class="feat reveal reveal-delay-3">
+          <span class="feat-n">03</span>
+          <div><h3>Skip or Swap Anytime</h3>
+          <p>Plans change. Skip or swap any meal directly from your WhatsApp reminder, no penalties.</p></div>
         </div>
-        <div class="feature reveal reveal-delay-5">
-          <h3>Delivered Daily, On Time</h3>
-          <p>
-            Fresh meals reach your door every day of your subscription, rain or
-            shine.
-          </p>
+        <div class="feat reveal reveal-delay-1">
+          <span class="feat-n">04</span>
+          <div><h3>Plans Built Around Goals</h3>
+          <p>Lose weight, build muscle, or simply eat better. Each plan is designed around a clear outcome.</p></div>
         </div>
-        <div class="feature reveal reveal-delay-6">
-          <h3>Bank-Grade Payment Security</h3>
-          <p>
-            Every transaction runs through Razorpay, trusted by leading Indian
-            brands for secure checkout.
-          </p>
+        <div class="feat reveal reveal-delay-2">
+          <span class="feat-n">05</span>
+          <div><h3>Delivered Daily, On Time</h3>
+          <p>Fresh meals reach your door every day of your subscription, rain or shine.</p></div>
+        </div>
+        <div class="feat reveal reveal-delay-3">
+          <span class="feat-n">06</span>
+          <div><h3>Bank-Grade Payment Security</h3>
+          <p>Every transaction runs through Razorpay, trusted by leading Indian brands for secure checkout.</p></div>
+        </div>
         </div>
       </div>
     </section>
 
     <section class="cta-banner">
-      <h2 class="reveal">Ready to Eat Better?</h2>
-      <p class="cta-sub reveal">
-        Start your plan today. Chef-prepared, macro-balanced meals delivered to
-        your door every day.
-      </p>
-      <a href="/order" class="btn-primary reveal">
-        Start my plan
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
-        </svg>
-      </a>
+      <div class="cta-inner reveal">
+        <div class="cta-copy">
+          <h2>Ready to eat better?</h2>
+          <p class="cta-sub">Start your plan today. Chef-prepared, macro-balanced meals delivered to your door every day.</p>
+          <a href="/order" class="btn-primary btn-lg btn-light">Start my plan <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+        </div>
+        <img class="cta-img" src="/img/plan-healthy.webp" alt="" width="720" height="720" loading="lazy" decoding="async" />
+      </div>
     </section>
 
     <footer class="footer">
@@ -1240,67 +567,50 @@
         </p>
       </div>
     </footer>
-    <script>
-      // ── Scroll Reveal (Intersection Observer) ─────────────────────
-      const prefersReduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      if (!prefersReduced) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                e.target.classList.add("visible");
-                observer.unobserve(e.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-        );
-        document
-          .querySelectorAll(".reveal")
-          .forEach((el) => observer.observe(el));
-      } else {
-        document
-          .querySelectorAll(".reveal")
-          .forEach((el) => el.classList.add("visible"));
-      }
 
-      // ── Animated Counters ─────────────────────────────────────────
-      function animateCounter(el) {
-        const target = parseInt(el.dataset.target);
-        const suffix = el.dataset.suffix || "";
-        const duration = 1200;
-        const start = performance.now();
-        function tick(now) {
-          const elapsed = now - start;
-          const progress = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(eased * target) + suffix;
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-      if (!prefersReduced) {
-        const counterObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                animateCounter(e.target);
-                counterObserver.unobserve(e.target);
-              }
-            });
-          },
-          { threshold: 0.5 },
-        );
-        document
-          .querySelectorAll(".counter")
-          .forEach((el) => counterObserver.observe(el));
+    <script>
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Scroll reveal
+      if (!prefersReduced && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+        }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
       } else {
-        document.querySelectorAll(".counter").forEach((el) => {
-          el.textContent = el.dataset.target + (el.dataset.suffix || "");
-        });
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
       }
+      // Counters
+      function animateCounter(el) {
+        const target = parseInt(el.dataset.target, 10), t0 = performance.now(), d = 1200;
+        el.textContent = "0";
+        (function tick(now) {
+          const p = Math.min((now - t0) / d, 1);
+          el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      }
+      if (!prefersReduced && "IntersectionObserver" in window) {
+        const co = new IntersectionObserver((es) => es.forEach((e) => {
+          if (e.isIntersecting) { animateCounter(e.target); co.unobserve(e.target); }
+        }), { threshold: 0.5 });
+        document.querySelectorAll(".counter").forEach((el) => co.observe(el));
+      }
+      // Sticky mobile CTA
+      (function () {
+        const bar = document.getElementById("sticky-cta");
+        const heroBtn = document.querySelector(".hero .btn-primary");
+        const cta = document.querySelector(".cta-banner");
+        if (!bar || !heroBtn || !("IntersectionObserver" in window)) return;
+        let heroGone = false, ctaVisible = false;
+        const update = () => {
+          const on = heroGone && !ctaVisible;
+          bar.classList.toggle("show", on);
+          bar.setAttribute("aria-hidden", on ? "false" : "true");
+          bar.querySelector("a").tabIndex = on ? 0 : -1;
+        };
+        new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(heroBtn);
+        if (cta) new IntersectionObserver(([e]) => { ctaVisible = e.isIntersecting; update(); }).observe(cta);
+      })();
     </script>
     <script src="/js/nav.js" defer></script>
   </body>
