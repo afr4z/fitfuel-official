@@ -1,0 +1,58 @@
+/* FitFuel v2 theme, applied to every page. Loaded last so it restyles
+   shared elements (type, color, buttons, cards, forms, nav) without
+   changing markup, copy, prices or scripts. Matches the v2 landing page:
+   warm cream ground, Archivo display type, pill buttons, soft cards. */
+:root { --cream: #fbf8f1; --cream-2: #f3eee1; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream) !important; color: var(--gray-800); }
+h1, h2, h3, .card-title, .auth-title, .section-title {
+  font-family: var(--font-display);
+  font-stretch: 103%;
+  color: var(--green-900);
+  letter-spacing: -0.03em;
+}
+h1, .auth-title { font-weight: 800; line-height: 1.08; }
+:focus-visible { outline: 3px solid var(--orange-500); outline-offset: 3px; }
+
+/* Nav */
+.nav { background: rgba(251, 248, 241, 0.82); border-bottom: 1px solid rgba(13, 47, 26, 0.08); }
+.nav.scrolled { background: rgba(251, 248, 241, 0.95); }
+.nav-brand { font-family: var(--font-display); font-weight: 800; }
+
+/* Buttons: pill, deep green, lift on hover */
+.btn-primary, .cta, button.btn:not(.btn-secondary), .btn:not(.btn-secondary) {
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  transition: background 0.2s, transform 0.25s var(--ease-out), box-shadow 0.25s;
+}
+.btn-primary, .cta { background: var(--green-500); color: #fff; box-shadow: 0 10px 24px -8px rgba(26, 125, 54, 0.55); }
+.btn-primary:hover, .cta:hover { background: var(--green-600); transform: translateY(-2px); box-shadow: 0 14px 28px -8px rgba(26, 125, 54, 0.6); }
+.btn-secondary { border-radius: var(--radius-full); background: #fff; border: 1.5px solid var(--green-200); color: var(--green-800); font-weight: 600; transition: border-color 0.2s, transform 0.25s var(--ease-out); }
+.btn-secondary:hover { border-color: var(--orange-500); transform: translateY(-1px); }
+
+/* Cards */
+.card, .container .contact-box, .contact-box, .success-banner {
+  background: #fff;
+  border-radius: 24px;
+  border: 0;
+  box-shadow: 0 1px 2px rgba(13, 47, 26, 0.06), 0 22px 44px -26px rgba(13, 47, 26, 0.35);
+}
+.contact-box { background: var(--cream-2); box-shadow: none; }
+
+/* Forms */
+.form-input, input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="number"], input[type="search"], select, textarea {
+  border-radius: 12px;
+  border: 1.5px solid var(--green-100);
+  background: #fff;
+  font-family: var(--font);
+}
+.form-input:focus, input:focus, select:focus, textarea:focus { border-color: var(--green-500); outline: none; box-shadow: 0 0 0 4px rgba(26, 125, 54, 0.14); }
+.form-label, .eyebrow { letter-spacing: 0.04em; }
+.radio-btn { border-radius: 14px; }
+.spinner { border-top-color: var(--orange-500); }
+
+/* Tables (admin, dashboard) */
+table { border-collapse: separate; border-spacing: 0; }
+th { font-family: var(--font-display); color: var(--green-900); letter-spacing: -0.01em; }
+a:not([class]) { color: var(--green-600); }
+a:not([class]):hover { color: var(--orange-600); }
