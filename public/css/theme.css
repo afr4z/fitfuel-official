@@ -1,0 +1,21 @@
+/* FitFuel v5 (menu board) theme for every page: printed-menu paper,
+   condensed uppercase Archivo, square corners, hard rules, orange buttons.
+   No copy, price or script changes. */
+:root { --paper: #f5eedd; --ink: #0d2f1a; --rule: rgba(13,47,26,.2); }
+body { background: var(--paper) !important; color: var(--gray-700); }
+h1, h2, h3, .card-title, .auth-title { font-family: var(--font-display); font-weight: 900; font-stretch: 85%; text-transform: uppercase; color: var(--ink); letter-spacing: 0; line-height: 1.02; }
+h1, .auth-title { font-stretch: 80%; }
+:focus-visible { outline: 3px solid var(--orange-500); outline-offset: 3px; }
+.nav { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 3px solid var(--ink); box-shadow: none !important; }
+.nav-brand { font-family: var(--font-display); font-weight: 900; font-stretch: 85%; text-transform: uppercase; }
+.btn-primary, .cta { background: var(--orange-500); color: var(--ink); border-radius: 0; box-shadow: 4px 4px 0 var(--ink); font-family: var(--font-display); font-weight: 800; font-stretch: 90%; text-transform: uppercase; letter-spacing: .04em; transition: transform .15s, box-shadow .15s; }
+.btn-primary:hover, .cta:hover { background: var(--orange-400); transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn-secondary { background: transparent; border: 2px solid var(--ink); border-radius: 0; color: var(--ink); font-family: var(--font-display); font-weight: 800; font-stretch: 90%; text-transform: uppercase; letter-spacing: .04em; }
+.btn-secondary:hover { background: var(--ink); color: var(--paper); }
+.card, .contact-box, .success-banner { background: #fbf6e9; border: 2px solid var(--ink); border-radius: 0; box-shadow: 6px 6px 0 var(--ink); }
+.form-input, input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="number"], input[type="search"], select, textarea { border: 2px solid var(--ink); border-radius: 0; background: #fffdf6; font-family: var(--font); }
+.form-input:focus, input:focus, select:focus, textarea:focus { outline: 3px solid var(--orange-500); outline-offset: 2px; }
+.radio-btn { border-radius: 0; }
+.spinner { border-top-color: var(--orange-500); }
+th { font-family: var(--font-display); font-weight: 800; font-stretch: 90%; text-transform: uppercase; color: var(--ink); border-bottom: 3px solid var(--ink); }
+a:not([class]) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange-500); text-underline-offset: 3px; }
