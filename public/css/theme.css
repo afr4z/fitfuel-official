@@ -1,0 +1,17 @@
+/* FitFuel v1 (polish) theme for every page: clean white ground, brand greens,
+   Archivo display type, rounded cards. No copy, price or script changes. */
+body { background: #fff; }
+h1, h2, h3, .card-title, .auth-title { font-family: var(--font-display); color: var(--green-900); letter-spacing: -0.025em; }
+h1, .auth-title { font-weight: 800; }
+:focus-visible { outline: 3px solid var(--orange-500); outline-offset: 3px; }
+.nav-brand { font-family: var(--font-display); font-weight: 800; }
+.btn-primary, .cta { background: var(--green-500); color: #fff; border-radius: var(--radius-md); font-weight: 700; transition: background .2s, transform .2s; }
+.btn-primary:hover, .cta:hover { background: var(--green-600); transform: translateY(-1px); }
+.btn-secondary { border-radius: var(--radius-md); border: 1.5px solid var(--green-200); background: #fff; color: var(--green-800); font-weight: 600; }
+.btn-secondary:hover { border-color: var(--green-500); }
+.card, .contact-box, .success-banner { background: #fff; border: 1px solid var(--green-100); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.form-input, input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="number"], input[type="search"], select, textarea { border-radius: var(--radius-sm); border: 1.5px solid var(--gray-200); font-family: var(--font); }
+.form-input:focus, input:focus, select:focus, textarea:focus { border-color: var(--green-500); outline: none; box-shadow: 0 0 0 3px rgba(26,125,54,.15); }
+.spinner { border-top-color: var(--green-500); }
+th { font-family: var(--font-display); color: var(--green-900); }
+a:not([class]) { color: var(--green-600); }
