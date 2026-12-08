@@ -1,0 +1,24 @@
+/* FitFuel v4 (garden table) theme for every page: warm peach cream,
+   Fraunces serif headings, soft rounded cards, orange accents.
+   No copy, price or script changes. */
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-latin-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root { --cream: #fdf1e4; --cream-2: #f7e3cc; --ink: #163d22; --serif: "Fraunces", Georgia, "Times New Roman", serif; }
+body { background: var(--cream) !important; color: var(--gray-700); }
+h1, h2, h3, .card-title, .auth-title { font-family: var(--serif); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; }
+:focus-visible { outline: 3px solid var(--orange-500); outline-offset: 3px; }
+.nav { background: rgba(253,241,228,.88); border-bottom: 1px solid rgba(22,61,34,.14); }
+.nav.scrolled { background: rgba(253,241,228,.96); }
+.nav-brand { font-family: var(--serif); font-weight: 600; }
+.btn-primary, .cta { background: var(--orange-500); color: #fff; border-radius: var(--radius-full); font-weight: 700; box-shadow: 0 10px 22px -10px rgba(238,112,28,.7); transition: background .2s, transform .25s var(--ease-out); }
+.btn-primary:hover, .cta:hover { background: var(--orange-600); transform: translateY(-2px); }
+.btn-secondary { border-radius: var(--radius-full); background: transparent; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 600; }
+.btn-secondary:hover { background: var(--ink); color: var(--cream); }
+.card, .contact-box, .success-banner { background: #fffaf3; border: 1px solid rgba(22,61,34,.12); border-radius: 28px; box-shadow: 0 24px 44px -30px rgba(22,61,34,.35); }
+.contact-box { background: var(--cream-2); box-shadow: none; }
+.form-input, input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="number"], input[type="search"], select, textarea { border: 1.5px solid rgba(22,61,34,.2); border-radius: 14px; background: #fffaf3; font-family: var(--font); }
+.form-input:focus, input:focus, select:focus, textarea:focus { border-color: var(--orange-500); outline: none; box-shadow: 0 0 0 4px rgba(238,112,28,.16); }
+.radio-btn { border-radius: 16px; }
+.spinner { border-top-color: var(--orange-500); }
+th { font-family: var(--serif); color: var(--ink); }
+a:not([class]) { color: var(--green-600); }
+a:not([class]):hover { color: var(--orange-600); }
